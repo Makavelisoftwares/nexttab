@@ -1,6 +1,9 @@
-﻿"use client";
+"use client";
 
 import { useState } from "react";
+import { Button } from "@astryxdesign/core/Button";
+import { TextInput } from "@astryxdesign/core/TextInput";
+import { Section } from "./section";
 
 export const NewsLetter = () => {
   const [email, setEmail] = useState("");
@@ -12,46 +15,32 @@ export const NewsLetter = () => {
   };
 
   return (
-    <section className="bg-canvas border-b border-hairline py-24">
-      <div className="max-w-[1400px] mx-auto px-6">
-        <p className="font-mono text-xs text-mute mb-5">{"// Stay current"}</p>
-        <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-10">
-          <div className="max-w-sm">
-            <h2
-              className="text-[32px] font-semibold text-ink leading-10 mb-3"
-              style={{ letterSpacing: "-1.28px" }}
-            >
-              Stay ahead of the curve.
-            </h2>
-            <p className="text-base text-body leading-6">
-              Technology insights for founders, CTOs, and enterprise teams — industry trends, engineering best practices, and NextTab updates delivered weekly.
-            </p>
+    <Section
+      label="Sign up for news"
+      title="Stay ahead of the curve."
+      intro="Technology insights for founders, CTOs, and enterprise teams — industry trends, engineering best practices, and NextTab updates delivered weekly."
+    >
+      {submitted ? (
+        <p role="status" className="font-mono text-sm uppercase">✓ You're subscribed. Thanks!</p>
+      ) : (
+        <form onSubmit={handleSubmit} className="flex max-w-xl flex-col gap-3 sm:flex-row sm:items-center">
+          <TextInput
+            type="email"
+            label="Email"
+            isLabelHidden
+            isRequired
+            size="lg"
+            width="100%"
+            autoComplete="email"
+            placeholder="you@company.com"
+            value={email}
+            onChange={setEmail}
+          />
+          <div className="shrink-0">
+            <Button label="Subscribe" type="submit" variant="primary" size="lg" width="100%" />
           </div>
-
-          {submitted ? (
-            <div className="flex items-center gap-2 text-sm font-medium text-body">
-              <span className="text-[#0070f3]">✓</span> You're subscribed. Thanks!
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="flex gap-2 w-full max-w-sm">
-              <input
-                type="email"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@company.com"
-                className="flex-1 h-10 px-3 text-sm text-ink bg-canvas border border-hairline rounded-[6px] focus:outline-none focus:border-hairline-strong placeholder:text-mute"
-              />
-              <button
-                type="submit"
-                className="h-10 px-4 bg-ink text-on-primary text-sm font-medium rounded-[6px] hover:opacity-80 transition-opacity duration-150 shrink-0"
-              >
-                Subscribe
-              </button>
-            </form>
-          )}
-        </div>
-      </div>
-    </section>
+        </form>
+      )}
+    </Section>
   );
 };

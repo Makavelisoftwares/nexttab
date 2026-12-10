@@ -1,20 +1,20 @@
-import { Inter, JetBrains_Mono } from "next/font/google";
-import "./globals.css";
-import { Analytics } from "@vercel/analytics/react";
+import "./globals.css"; // first: declares the cascade layer order
+import { IBM_Plex_Mono, IBM_Plex_Sans } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
+import { Providers } from "./_components/providers";
 import { Header } from "./_components/header";
 import { Footer } from "./_components/footer";
-import { Toaster } from "sonner";
 
-const inter = Inter({
+const plexSans = IBM_Plex_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600"],
-  variable: "--font-sans",
+  variable: "--font-plex-sans",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const plexMono = IBM_Plex_Mono({
   subsets: ["latin"],
-  weight: ["400"],
-  variable: "--font-mono",
+  weight: ["400", "500"],
+  variable: "--font-plex-mono",
 });
 
 export const metadata = {
@@ -25,15 +25,14 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body className={`${inter.variable} ${jetbrainsMono.variable} font-sans bg-canvas-soft text-ink`}>
-        <Analytics />
-        <Toaster />
-        <div className="sticky top-0 z-50">
+    <html lang="en" className={`${plexSans.variable} ${plexMono.variable}`}>
+      <body>
+        <Providers>
           <Header />
-        </div>
-        {children}
-        <Footer />
+          {children}
+          <Footer />
+        </Providers>
+        <Analytics />
       </body>
     </html>
   );
