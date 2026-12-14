@@ -6,10 +6,13 @@ import { CTA } from "../_components/call-to-action";
 import { Faq } from "./_components/faq";
 
 const teamMembers = [
-  { name: "Omar Maulid", role: "CEO & Founder", image: "/profile2.jpg" },
+  { name: "Omar Maulid", role: "CEO & Founder", image: "/CEO-omar.jpeg", position: "object-top" },
+  { name: "Hamisi Mwatondo", role: "Business Development Lead", image: "/hamisi-mwatondo.jpeg" },
   { name: "Liwa Watson", role: "CTO", image: "/profile3.jpg" },
-  { name: "Evans Muriungi", role: "Lead Developer", image: "/profile4.jpg" },
   { name: "Sarah Joshua", role: "UX Designer", image: "/profile6.jpg" },
+  { name: "Evans Muriungi", role: "Lead Developer", image: "/profile4.jpg" },
+  { name: "Jembe Jembe", role: "MEL Lead", image: "/jembe-jembe.jpeg", position: "object-top" },
+  { name: "Sharon Justine Nalubiri", role: "Data Scientist", image: "/sharon-justine-nalubiri.jpeg", position: "object-top" },
 ];
 
 const values = [
@@ -58,7 +61,7 @@ export default function AboutPage() {
           {teamMembers.map((member) => (
             <li key={member.name} className="border border-ink bg-white shadow-block">
               <div className="relative aspect-square border-b border-ink">
-                <Image src={member.image} alt={member.name} fill sizes="(min-width: 768px) 25vw, 50vw" className="object-cover" />
+                <Image src={member.image} alt={member.name} fill sizes="(min-width: 768px) 25vw, 50vw" className={`object-cover ${member.position ?? ""}`} />
               </div>
               <div className="p-4">
                 <p className="font-semibold">{member.name}</p>
@@ -66,6 +69,10 @@ export default function AboutPage() {
               </div>
             </li>
           ))}
+          <li className="flex flex-col justify-center border border-ink bg-brand p-6 text-white shadow-block">
+            <p className="text-xl font-semibold">One team</p>
+            <p className="mt-2">Engineering, design, data and business development under one roof.</p>
+          </li>
         </ul>
       </Section>
 
